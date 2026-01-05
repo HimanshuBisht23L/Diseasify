@@ -1,0 +1,102 @@
+[
+    {
+        "mandiId": "kolkata",
+        "name": "Kolkata Rice Mandi",
+        "state": "West Bengal",
+        "district": "Kolkata",
+        "location": {
+            "lat": 22.5726,
+            "lng": 88.3639
+        }
+    },
+    {
+        "mandiId": "ludhiana",
+        "name": "Ludhiana Wheat Mandi",
+        "state": "Punjab",
+        "district": "Ludhiana",
+        "location": {
+            "lat": 30.9010,
+            "lng": 75.8573
+        }
+    },
+    {
+        "mandiId": "bhopal",
+        "name": "Bhopal Maize Mandi",
+        "state": "MP",
+        "district": "Bhopal",
+        "location": {
+            "lat": 23.2599,
+            "lng": 77.4126
+        }
+    },
+    {
+        "mandiId": "indore",
+        "name": "Indore Soybean Mandi",
+        "state": "MP",
+        "district": "Indore",
+        "location": {
+            "lat": 22.7196,
+            "lng": 75.8577
+        }
+    },
+    {
+        "mandiId": "ahmedabad",
+        "name": "Ahmedabad Cotton Mandi",
+        "state": "Gujarat",
+        "district": "Ahmedabad",
+        "location": {
+            "lat": 23.0225,
+            "lng": 72.5714
+        }
+    },
+    {
+        "mandiId": "muzaffarnagar",
+        "name": "Muzaffarnagar Sugarcane Mandi",
+        "state": "UP",
+        "district": "Muzaffarnagar",
+        "location": {
+            "lat": 29.4727,
+            "lng": 77.7085
+        }
+    },
+    {
+        "mandiId": "agra",
+        "name": "Agra Potato Mandi",
+        "state": "UP",
+        "district": "Agra",
+        "location": {
+            "lat": 27.1767,
+            "lng": 78.0081
+        }
+    },
+    {
+        "mandiId": "nashik",
+        "name": "Nashik Onion Mandi",
+        "state": "Maharashtra",
+        "district": "Nashik",
+        "location": {
+            "lat": 19.9975,
+            "lng": 73.7898
+        }
+    },
+    {
+        "mandiId": "bangalore",
+        "name": "Bangalore Tomato Mandi",
+        "state": "Karnataka",
+        "district": "Bangalore",
+        "location": {
+            "lat": 12.9716,
+            "lng": 77.5946
+        }
+    },
+    {
+        "mandiId": "jaipur",
+        "name": "Jaipur Chickpea Mandi",
+        "state": "Rajasthan",
+        "district": "Jaipur",
+        "location": {
+            "lat": 26.9124,
+            "lng": 75.7873
+        }
+    }
+]

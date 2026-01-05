@@ -1,0 +1,647 @@
+[
+    {
+        "id": "rice",
+        "category": "Cereals & Millets",
+        "name": "Rice",
+        "imageURL": "/icons/crops/rice.png",
+        "pH": [
+            5.5,
+            7
+        ],
+        "moisture": [
+            60,
+            100
+        ],
+        "nitrogen": 60,
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "West Bengal",
+            "UP",
+            "Punjab",
+            "Haryana"
+        ]
+    },
+    {
+        "id": "wheat",
+        "category": "Cereals & Millets",
+        "name": "Wheat",
+        "imageURL": "/icons/crops/wheat.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            40,
+            70
+        ],
+        "nitrogen": 50,
+        "season": [
+            "Rabi"
+        ],
+        "regions": [
+            "MP",
+            "UP",
+            "Punjab",
+            "Haryana"
+        ]
+    },
+    {
+        "id": "maize",
+        "category": "Cereals & Millets",
+        "name": "Maize",
+        "imageURL": "/icons/crops/maize.png",
+        "pH": [
+            5.5,
+            7.5
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "nitrogen": 40,
+        "season": [
+            "Kharif",
+            "Rabi"
+        ],
+        "regions": [
+            "MP",
+            "Karnataka",
+            "Bihar"
+        ]
+    },
+    {
+        "id": "barley",
+        "category": "Cereals & Millets",
+        "name": "Barley",
+        "imageURL": "/icons/crops/barley.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            30,
+            60
+        ],
+        "nitrogen": 40,
+        "season": [
+            "Rabi"
+        ],
+        "regions": [
+            "Rajasthan",
+            "UP",
+            "Haryana"
+        ]
+    },
+    {
+        "id": "sorghum",
+        "category": "Cereals & Millets",
+        "name": "Sorghum (Jowar)",
+        "imageURL": "/icons/crops/sorghum.png",
+        "pH": [
+            5.5,
+            8
+        ],
+        "moisture": [
+            30,
+            60
+        ],
+        "season": [
+            "Kharif",
+            "Rabi"
+        ],
+        "regions": [
+            "Maharashtra",
+            "Karnataka",
+            "MP"
+        ]
+    },
+    {
+        "id": "pearl_millet",
+        "category": "Cereals & Millets",
+        "name": "Pearl Millet (Bajra)",
+        "imageURL": "/icons/crops/PearlMillet.png",
+        "pH": [
+            5,
+            8.5
+        ],
+        "moisture": [
+            20,
+            50
+        ],
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "Rajasthan",
+            "Gujarat",
+            "Haryana"
+        ]
+    },
+    {
+        "id": "finger_millet",
+        "category": "Cereals & Millets",
+        "name": "Finger Millet (Ragi)",
+        "imageURL": "/icons/crops/FingerMillet.png",
+        "pH": [
+            5,
+            7.5
+        ],
+        "moisture": [
+            30,
+            60
+        ],
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "Karnataka",
+            "Tamil Nadu",
+            "Maharashtra"
+        ]
+    },
+    {
+        "id": "chickpea",
+        "category": "Pulses",
+        "name": "Chickpea (Gram)",
+        "imageURL": "/icons/crops/chickpea.png",
+        "pH": [
+            6,
+            8
+        ],
+        "moisture": [
+            30,
+            50
+        ],
+        "phosphorus": 25,
+        "season": [
+            "Rabi"
+        ],
+        "regions": [
+            "MP",
+            "Rajasthan",
+            "Maharashtra"
+        ]
+    },
+    {
+        "id": "pigeon_pea",
+        "category": "Pulses",
+        "name": "Pigeon Pea (Arhar)",
+        "imageURL": "/icons/crops/PigeonPea.png",
+        "pH": [
+            5.5,
+            7.5
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "nitrogen": 30,
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "Maharashtra",
+            "Karnataka",
+            "MP"
+        ]
+    },
+    {
+        "id": "green_gram",
+        "category": "Pulses",
+        "name": "Green Gram (Moong)",
+        "imageURL": "/icons/crops/GreenGram.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "season": [
+            "Kharif",
+            "Zaid"
+        ],
+        "regions": [
+            "Rajasthan",
+            "Maharashtra",
+            "Karnataka"
+        ]
+    },
+    {
+        "id": "black_gram",
+        "category": "Pulses",
+        "name": "Black Gram (Urad)",
+        "imageURL": "/icons/crops/BlackGram.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "season": [
+            "Kharif",
+            "Rabi"
+        ],
+        "regions": [
+            "MP",
+            "UP",
+            "Maharashtra"
+        ]
+    },
+    {
+        "id": "lentil",
+        "category": "Pulses",
+        "name": "Lentil (Masoor)",
+        "imageURL": "/icons/crops/lentil.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            30,
+            50
+        ],
+        "phosphorus": 20,
+        "season": [
+            "Rabi"
+        ],
+        "regions": [
+            "MP",
+            "UP",
+            "West Bengal"
+        ]
+    },
+    {
+        "id": "groundnut",
+        "category": "Oilseeds",
+        "name": "Groundnut",
+        "imageURL": "/icons/crops/groundnut.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "season": [
+            "Kharif",
+            "Rabi"
+        ],
+        "regions": [
+            "Gujarat",
+            "Andhra Pradesh",
+            "Tamil Nadu"
+        ]
+    },
+    {
+        "id": "soybean",
+        "category": "Oilseeds",
+        "name": "Soybean",
+        "imageURL": "/icons/crops/soyabean.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "phosphorus": 30,
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "MP",
+            "Maharashtra",
+            "Rajasthan"
+        ]
+    },
+    {
+        "id": "mustard",
+        "category": "Oilseeds",
+        "name": "Mustard",
+        "imageURL": "/icons/crops/mustard.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            30,
+            50
+        ],
+        "nitrogen": 40,
+        "season": [
+            "Rabi"
+        ],
+        "regions": [
+            "Rajasthan",
+            "UP",
+            "Haryana"
+        ]
+    },
+    {
+        "id": "sunflower",
+        "category": "Oilseeds",
+        "name": "Sunflower",
+        "imageURL": "/icons/crops/sunflower.png",
+        "pH": [
+            6,
+            8
+        ],
+        "moisture": [
+            30,
+            60
+        ],
+        "potassium": 100,
+        "season": [
+            "Kharif",
+            "Rabi"
+        ],
+        "regions": [
+            "Karnataka",
+            "Maharashtra",
+            "Andhra Pradesh"
+        ]
+    },
+    {
+        "id": "sesame",
+        "category": "Oilseeds",
+        "name": "Sesame (Til)",
+        "imageURL": "/icons/crops/sesame.png",
+        "pH": [
+            5.5,
+            8
+        ],
+        "moisture": [
+            30,
+            50
+        ],
+        "season": [
+            "Kharif",
+            "Rabi"
+        ],
+        "regions": [
+            "Rajasthan",
+            "UP",
+            "Gujarat"
+        ]
+    },
+    {
+        "id": "sugarcane",
+        "category": "Cash / Commercial",
+        "name": "Sugarcane",
+        "imageURL": "/icons/crops/sugarcane.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            60,
+            90
+        ],
+        "nitrogen": 80,
+        "season": [
+            "Kharif",
+            "Rabi"
+        ],
+        "regions": [
+            "UP",
+            "Maharashtra",
+            "Karnataka"
+        ]
+    },
+    {
+        "id": "cotton",
+        "category": "Cash / Commercial",
+        "name": "Cotton",
+        "imageURL": "/icons/crops/cotton.png",
+        "pH": [
+            6,
+            8
+        ],
+        "moisture": [
+            30,
+            60
+        ],
+        "potassium": 120,
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "Gujarat",
+            "Maharashtra",
+            "Telangana"
+        ]
+    },
+    {
+        "id": "jute",
+        "category": "Cash / Commercial",
+        "name": "Jute",
+        "imageURL": "/icons/crops/jute.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            60,
+            80
+        ],
+        "nitrogen": 60,
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "West Bengal",
+            "Bihar",
+            "Assam"
+        ]
+    },
+    {
+        "id": "potato",
+        "category": "Vegetables",
+        "name": "Potato",
+        "imageURL": "/icons/crops/potato.png",
+        "pH": [
+            5.5,
+            6.5
+        ],
+        "moisture": [
+            50,
+            70
+        ],
+        "potassium": 120,
+        "season": [
+            "Rabi"
+        ],
+        "regions": [
+            "UP",
+            "West Bengal",
+            "Bihar"
+        ]
+    },
+    {
+        "id": "onion",
+        "category": "Vegetables",
+        "name": "Onion",
+        "imageURL": "/icons/crops/onion.png",
+        "pH": [
+            6,
+            7
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "potassium": 100,
+        "season": [
+            "Rabi",
+            "Kharif"
+        ],
+        "regions": [
+            "Maharashtra",
+            "Karnataka",
+            "Gujarat"
+        ]
+    },
+    {
+        "id": "tomato",
+        "category": "Vegetables",
+        "name": "Tomato",
+        "imageURL": "/icons/crops/tomato.png",
+        "pH": [
+            5.5,
+            7
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "phosphorus": 30,
+        "season": [
+            "Rabi",
+            "Kharif"
+        ],
+        "regions": [
+            "Andhra Pradesh",
+            "Karnataka",
+            "MP"
+        ]
+    },
+    {
+        "id": "brinjal",
+        "category": "Vegetables",
+        "name": "Brinjal",
+        "imageURL": "/icons/crops/brinjal.png",
+        "pH": [
+            5.5,
+            7.5
+        ],
+        "moisture": [
+            40,
+            60
+        ],
+        "season": [
+            "Kharif",
+            "Rabi"
+        ],
+        "regions": [
+            "West Bengal",
+            "Orissa",
+            "Karnataka"
+        ]
+    },
+    {
+        "id": "cabbage",
+        "category": "Vegetables",
+        "name": "Cabbage",
+        "imageURL": "/icons/crops/cabbage.png",
+        "pH": [
+            6,
+            7.5
+        ],
+        "moisture": [
+            50,
+            70
+        ],
+        "season": [
+            "Rabi"
+        ],
+        "regions": [
+            "West Bengal",
+            "Orissa",
+            "Bihar"
+        ]
+    },
+    {
+        "id": "millets",
+        "category": "Hardy / Dryland",
+        "name": "Millets",
+        "imageURL": "/icons/crops/millets.png",
+        "pH": [
+            5,
+            8
+        ],
+        "moisture": [
+            20,
+            50
+        ],
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "Rajasthan",
+            "Karnataka",
+            "Tamil Nadu"
+        ]
+    },
+    {
+        "id": "bajra",
+        "category": "Hardy / Dryland",
+        "name": "Bajra",
+        "imageURL": "/icons/crops/bajra.png",
+        "pH": [
+            5,
+            8.5
+        ],
+        "moisture": [
+            20,
+            50
+        ],
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "Rajasthan",
+            "Gujarat",
+            "Haryana"
+        ]
+    },
+    {
+        "id": "castor",
+        "category": "Hardy / Dryland",
+        "name": "Castor",
+        "imageURL": "/icons/crops/castor.png",
+        "pH": [
+            5.5,
+            8
+        ],
+        "moisture": [
+            30,
+            60
+        ],
+        "season": [
+            "Kharif"
+        ],
+        "regions": [
+            "Gujarat",
+            "Rajasthan",
+            "Andhra Pradesh"
+        ]
+    }
+]

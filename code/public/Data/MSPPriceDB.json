@@ -1,0 +1,142 @@
+[
+    {
+        "cropId": "rice",
+        "year": 2025,
+        "msp": 2300
+    },
+    {
+        "cropId": "wheat",
+        "year": 2025,
+        "msp": 2125
+    },
+    {
+        "cropId": "maize",
+        "year": 2025,
+        "msp": 2090
+    },
+    {
+        "cropId": "barley",
+        "year": 2025,
+        "msp": 1850
+    },
+    {
+        "cropId": "sorghum",
+        "year": 2025,
+        "msp": 3180
+    },
+    {
+        "cropId": "pearl_millet",
+        "year": 2025,
+        "msp": 2500
+    },
+    {
+        "cropId": "finger_millet",
+        "year": 2025,
+        "msp": 3846
+    },
+    {
+        "cropId": "millets",
+        "year": 2025,
+        "msp": 2800
+    },
+    {
+        "cropId": "bajra",
+        "year": 2025,
+        "msp": 2500
+    },
+    {
+        "cropId": "chickpea",
+        "year": 2025,
+        "msp": 5440
+    },
+    {
+        "cropId": "pigeon_pea",
+        "year": 2025,
+        "msp": 7000
+    },
+    {
+        "cropId": "green_gram",
+        "year": 2025,
+        "msp": 8558
+    },
+    {
+        "cropId": "black_gram",
+        "year": 2025,
+        "msp": 6950
+    },
+    {
+        "cropId": "lentil",
+        "year": 2025,
+        "msp": 6425
+    },
+    {
+        "cropId": "groundnut",
+        "year": 2025,
+        "msp": 6377
+    },
+    {
+        "cropId": "soybean",
+        "year": 2025,
+        "msp": 4892
+    },
+    {
+        "cropId": "mustard",
+        "year": 2025,
+        "msp": 5650
+    },
+    {
+        "cropId": "sunflower",
+        "year": 2025,
+        "msp": 6760
+    },
+    {
+        "cropId": "sesame",
+        "year": 2025,
+        "msp": 8635
+    },
+    {
+        "cropId": "sugarcane",
+        "year": 2025,
+        "msp": 315
+    },
+    {
+        "cropId": "cotton",
+        "year": 2025,
+        "msp": 6620
+    },
+    {
+        "cropId": "jute",
+        "year": 2025,
+        "msp": 5335
+    },
+    {
+        "cropId": "castor",
+        "year": 2025,
+        "msp": 6000
+    },
+    {
+        "cropId": "potato",
+        "year": 2025,
+        "msp": 1100
+    },
+    {
+        "cropId": "onion",
+        "year": 2025,
+        "msp": 1700
+    },
+    {
+        "cropId": "tomato",
+        "year": 2025,
+        "msp": 2200
+    },
+    {
+        "cropId": "brinjal",
+        "year": 2025,
+        "msp": 1400
+    },
+    {
+        "cropId": "cabbage",
+        "year": 2025,
+        "msp": 1300
+    }
+]

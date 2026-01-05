@@ -1,0 +1,22 @@
+[
+    {
+        "title": "Crop Disease Diagnosis",
+        "description": "Empowering farmers with AI-driven image analysis to detect crop diseases early and provide actionable treatment suggestions.",
+        "icon": "🌱"
+    },
+    {
+        "title": "Market & MSP Prices",
+        "description": "Real-time access to nearby mandis and government-set MSP prices to ensure farmers get the best value for their produce.",
+        "icon": "📊"
+    },
+    {
+        "title": "Weather Forecast",
+        "description": "Hyper-local weather predictions covering rainfall, temperature, and humidity to help plan agricultural activities effectively.",
+        "icon": "🌦️"
+    },
+    {
+        "title": "Soil Analysis",
+        "description": "In-depth insights into soil properties like pH and moisture levels to recommend the most suitable crops for your land.",
+        "icon": "🧪"
+    }
+]

@@ -1,0 +1,1682 @@
+[
+    {
+        "cropId": "rice",
+        "mandiId": "kolkata",
+        "price": 3225,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "ludhiana",
+        "price": 3226,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "bhopal",
+        "price": 3316,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "indore",
+        "price": 3337,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "ahmedabad",
+        "price": 3380,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "muzaffarnagar",
+        "price": 3356,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "agra",
+        "price": 3062,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "nashik",
+        "price": 3111,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "bangalore",
+        "price": 3528,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "rice",
+        "mandiId": "jaipur",
+        "price": 3180,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "kolkata",
+        "price": 2314,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "ludhiana",
+        "price": 2323,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "bhopal",
+        "price": 2214,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "indore",
+        "price": 2261,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "ahmedabad",
+        "price": 2405,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "muzaffarnagar",
+        "price": 2355,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "agra",
+        "price": 2207,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "nashik",
+        "price": 2315,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "bangalore",
+        "price": 2464,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "wheat",
+        "mandiId": "jaipur",
+        "price": 2169,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "kolkata",
+        "price": 1867,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "ludhiana",
+        "price": 1881,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "bhopal",
+        "price": 1819,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "indore",
+        "price": 1923,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "ahmedabad",
+        "price": 1990,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "muzaffarnagar",
+        "price": 1948,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "agra",
+        "price": 1876,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "nashik",
+        "price": 1860,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "bangalore",
+        "price": 1937,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "maize",
+        "mandiId": "jaipur",
+        "price": 1893,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "kolkata",
+        "price": 2130,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "ludhiana",
+        "price": 2263,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "bhopal",
+        "price": 2035,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "indore",
+        "price": 2170,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "ahmedabad",
+        "price": 2268,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "muzaffarnagar",
+        "price": 2266,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "agra",
+        "price": 1998,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "nashik",
+        "price": 2198,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "bangalore",
+        "price": 2162,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "barley",
+        "mandiId": "jaipur",
+        "price": 2106,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "kolkata",
+        "price": 2386,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "ludhiana",
+        "price": 2368,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "bhopal",
+        "price": 2388,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "indore",
+        "price": 2394,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "ahmedabad",
+        "price": 2344,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "muzaffarnagar",
+        "price": 2313,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "agra",
+        "price": 2176,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "nashik",
+        "price": 2317,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "bangalore",
+        "price": 2514,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sorghum",
+        "mandiId": "jaipur",
+        "price": 2280,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "kolkata",
+        "price": 2352,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "ludhiana",
+        "price": 2607,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "bhopal",
+        "price": 2414,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "indore",
+        "price": 2568,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "ahmedabad",
+        "price": 2469,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "muzaffarnagar",
+        "price": 2495,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "agra",
+        "price": 2290,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "nashik",
+        "price": 2407,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "bangalore",
+        "price": 2583,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pearl_millet",
+        "mandiId": "jaipur",
+        "price": 2308,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "kolkata",
+        "price": 2632,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "ludhiana",
+        "price": 2776,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "bhopal",
+        "price": 2570,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "indore",
+        "price": 2774,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "ahmedabad",
+        "price": 2800,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "muzaffarnagar",
+        "price": 2652,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "agra",
+        "price": 2493,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "nashik",
+        "price": 2705,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "bangalore",
+        "price": 2798,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "finger_millet",
+        "mandiId": "jaipur",
+        "price": 2646,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "kolkata",
+        "price": 5449,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "ludhiana",
+        "price": 5601,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "bhopal",
+        "price": 5490,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "indore",
+        "price": 5470,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "ahmedabad",
+        "price": 5684,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "muzaffarnagar",
+        "price": 5825,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "agra",
+        "price": 5187,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "nashik",
+        "price": 5265,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "bangalore",
+        "price": 5641,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "chickpea",
+        "mandiId": "jaipur",
+        "price": 5533,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "kolkata",
+        "price": 6113,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "ludhiana",
+        "price": 6589,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "bhopal",
+        "price": 6347,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "indore",
+        "price": 6193,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "ahmedabad",
+        "price": 6352,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "muzaffarnagar",
+        "price": 6623,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "agra",
+        "price": 5949,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "nashik",
+        "price": 6222,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "bangalore",
+        "price": 6641,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "pigeon_pea",
+        "mandiId": "jaipur",
+        "price": 6398,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "kolkata",
+        "price": 4937,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "ludhiana",
+        "price": 5011,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "bhopal",
+        "price": 4651,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "indore",
+        "price": 5134,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "ahmedabad",
+        "price": 5166,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "muzaffarnagar",
+        "price": 4794,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "agra",
+        "price": 4618,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "nashik",
+        "price": 4901,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "bangalore",
+        "price": 5010,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "green_gram",
+        "mandiId": "jaipur",
+        "price": 4952,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "kolkata",
+        "price": 4834,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "ludhiana",
+        "price": 5007,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "bhopal",
+        "price": 4726,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "indore",
+        "price": 4906,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "ahmedabad",
+        "price": 4970,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "muzaffarnagar",
+        "price": 4965,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "agra",
+        "price": 4518,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "nashik",
+        "price": 4554,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "bangalore",
+        "price": 4858,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "black_gram",
+        "mandiId": "jaipur",
+        "price": 4640,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "kolkata",
+        "price": 5114,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "ludhiana",
+        "price": 5664,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "bhopal",
+        "price": 5385,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "indore",
+        "price": 5387,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "ahmedabad",
+        "price": 5572,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "muzaffarnagar",
+        "price": 5533,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "agra",
+        "price": 4937,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "nashik",
+        "price": 5406,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "bangalore",
+        "price": 5626,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "lentil",
+        "mandiId": "jaipur",
+        "price": 5317,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "kolkata",
+        "price": 6017,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "ludhiana",
+        "price": 5989,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "bhopal",
+        "price": 6005,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "indore",
+        "price": 5896,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "ahmedabad",
+        "price": 6260,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "muzaffarnagar",
+        "price": 6126,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "agra",
+        "price": 5747,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "nashik",
+        "price": 5981,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "bangalore",
+        "price": 6422,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "groundnut",
+        "mandiId": "jaipur",
+        "price": 5580,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "kolkata",
+        "price": 4446,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "ludhiana",
+        "price": 4845,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "bhopal",
+        "price": 4602,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "indore",
+        "price": 4610,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "ahmedabad",
+        "price": 4848,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "muzaffarnagar",
+        "price": 4613,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "agra",
+        "price": 4332,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "nashik",
+        "price": 4696,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "bangalore",
+        "price": 4888,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "soybean",
+        "mandiId": "jaipur",
+        "price": 4382,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "kolkata",
+        "price": 5493,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "ludhiana",
+        "price": 6014,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "bhopal",
+        "price": 5569,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "indore",
+        "price": 5678,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "ahmedabad",
+        "price": 6136,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "muzaffarnagar",
+        "price": 5832,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "agra",
+        "price": 5423,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "nashik",
+        "price": 5783,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "bangalore",
+        "price": 5777,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "mustard",
+        "mandiId": "jaipur",
+        "price": 5523,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "kolkata",
+        "price": 6161,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "ludhiana",
+        "price": 6056,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "bhopal",
+        "price": 5782,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "indore",
+        "price": 6246,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "ahmedabad",
+        "price": 6482,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "muzaffarnagar",
+        "price": 6383,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "agra",
+        "price": 6096,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "nashik",
+        "price": 5976,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "bangalore",
+        "price": 6580,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sunflower",
+        "mandiId": "jaipur",
+        "price": 5824,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "kolkata",
+        "price": 6811,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "ludhiana",
+        "price": 7182,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "bhopal",
+        "price": 6638,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "indore",
+        "price": 6773,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "ahmedabad",
+        "price": 7010,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "muzaffarnagar",
+        "price": 7012,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "agra",
+        "price": 6700,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "nashik",
+        "price": 6995,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "bangalore",
+        "price": 7473,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sesame",
+        "mandiId": "jaipur",
+        "price": 6562,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "kolkata",
+        "price": 364,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "ludhiana",
+        "price": 364,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "bhopal",
+        "price": 351,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "indore",
+        "price": 350,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "ahmedabad",
+        "price": 361,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "muzaffarnagar",
+        "price": 376,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "agra",
+        "price": 353,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "nashik",
+        "price": 348,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "bangalore",
+        "price": 375,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "sugarcane",
+        "mandiId": "jaipur",
+        "price": 348,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "kolkata",
+        "price": 6909,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "ludhiana",
+        "price": 6910,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "bhopal",
+        "price": 6597,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "indore",
+        "price": 7051,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "ahmedabad",
+        "price": 6929,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "muzaffarnagar",
+        "price": 7019,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "agra",
+        "price": 6894,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "nashik",
+        "price": 6594,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "bangalore",
+        "price": 7370,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cotton",
+        "mandiId": "jaipur",
+        "price": 6615,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "kolkata",
+        "price": 5448,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "ludhiana",
+        "price": 5337,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "bhopal",
+        "price": 5216,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "indore",
+        "price": 5442,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "ahmedabad",
+        "price": 5326,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "muzaffarnagar",
+        "price": 5345,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "agra",
+        "price": 5214,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "nashik",
+        "price": 5358,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "bangalore",
+        "price": 5429,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "jute",
+        "mandiId": "jaipur",
+        "price": 5015,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "kolkata",
+        "price": 1233,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "ludhiana",
+        "price": 1269,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "bhopal",
+        "price": 1234,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "indore",
+        "price": 1193,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "ahmedabad",
+        "price": 1308,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "muzaffarnagar",
+        "price": 1287,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "agra",
+        "price": 1193,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "nashik",
+        "price": 1196,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "bangalore",
+        "price": 1278,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "potato",
+        "mandiId": "jaipur",
+        "price": 1208,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "kolkata",
+        "price": 2496,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "ludhiana",
+        "price": 2602,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "bhopal",
+        "price": 2416,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "indore",
+        "price": 2590,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "ahmedabad",
+        "price": 2733,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "muzaffarnagar",
+        "price": 2683,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "agra",
+        "price": 2394,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "nashik",
+        "price": 2583,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "bangalore",
+        "price": 2715,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "onion",
+        "mandiId": "jaipur",
+        "price": 2501,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "kolkata",
+        "price": 3170,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "ludhiana",
+        "price": 3209,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "bhopal",
+        "price": 2961,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "indore",
+        "price": 3088,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "ahmedabad",
+        "price": 3199,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "muzaffarnagar",
+        "price": 3183,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "agra",
+        "price": 3054,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "nashik",
+        "price": 3072,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "bangalore",
+        "price": 3200,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "tomato",
+        "mandiId": "jaipur",
+        "price": 2928,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "kolkata",
+        "price": 1495,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "ludhiana",
+        "price": 1616,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "bhopal",
+        "price": 1524,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "indore",
+        "price": 1497,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "ahmedabad",
+        "price": 1543,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "muzaffarnagar",
+        "price": 1599,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "agra",
+        "price": 1460,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "nashik",
+        "price": 1484,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "bangalore",
+        "price": 1584,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "brinjal",
+        "mandiId": "jaipur",
+        "price": 1445,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "kolkata",
+        "price": 1455,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "ludhiana",
+        "price": 1492,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "bhopal",
+        "price": 1405,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "indore",
+        "price": 1388,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "ahmedabad",
+        "price": 1506,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "muzaffarnagar",
+        "price": 1452,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "agra",
+        "price": 1425,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "nashik",
+        "price": 1379,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "bangalore",
+        "price": 1517,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "cabbage",
+        "mandiId": "jaipur",
+        "price": 1380,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "kolkata",
+        "price": 2217,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "ludhiana",
+        "price": 2369,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "bhopal",
+        "price": 2183,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "indore",
+        "price": 2247,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "ahmedabad",
+        "price": 2264,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "muzaffarnagar",
+        "price": 2346,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "agra",
+        "price": 2193,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "nashik",
+        "price": 2137,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "bangalore",
+        "price": 2285,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "millets",
+        "mandiId": "jaipur",
+        "price": 2172,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "kolkata",
+        "price": 2484,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "ludhiana",
+        "price": 2509,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "bhopal",
+        "price": 2456,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "indore",
+        "price": 2456,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "ahmedabad",
+        "price": 2645,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "muzaffarnagar",
+        "price": 2549,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "agra",
+        "price": 2306,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "nashik",
+        "price": 2470,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "bangalore",
+        "price": 2500,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "bajra",
+        "mandiId": "jaipur",
+        "price": 2304,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "kolkata",
+        "price": 6314,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "ludhiana",
+        "price": 6472,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "bhopal",
+        "price": 5817,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "indore",
+        "price": 6005,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "ahmedabad",
+        "price": 6530,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "muzaffarnagar",
+        "price": 6012,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "agra",
+        "price": 5790,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "nashik",
+        "price": 5976,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "bangalore",
+        "price": 6584,
+        "date": "2025-01-05"
+    },
+    {
+        "cropId": "castor",
+        "mandiId": "jaipur",
+        "price": 6002,
+        "date": "2025-01-05"
+    }
+]
