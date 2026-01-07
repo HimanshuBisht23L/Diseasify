@@ -1,24 +1,48 @@
-from fastapi import FastAPI
-import joblib
+from fastapi import FastAPI, File, UploadFile, Form
+from diseasse_predict import predict_disease
+from soil_anylisis.recommender import recommend_crops
 
 app = FastAPI()
-model = joblib.load("crop_model.pkl")
 
 @app.post("/predict")
 def predict(data: dict):
-    X = [[
-        data["pH"],
-        data["nitrogen"],
-        data["phosphorus"],
-        data["potassium"],
-        data["moisture"]
-    ]]
 
-    preds = model.predict(X)[0]
+    required = ["pH", "nitrogen", "phosphorus", "potassium", "moisture"]
+    for r in required:
+        if r not in data:
+            return {"error": f"{r} is required"}
 
-    crops = ["Rice","Wheat","Maize","Cotton","Sugarcane","Millets"]
+    soil = {
+        "pH": float(data["pH"]),
+        "nitrogen": int(data["nitrogen"]),
+        "phosphorus": int(data["phosphorus"]),
+        "potassium": int(data["potassium"]),
+        "moisture": int(data["moisture"])
+    }
+
+    results = recommend_crops(soil)
+
+    if not results:
+        return {
+            "message": "No suitable crop found",
+            "soil": soil
+        }
 
     return {
-        crop: round(float(score), 2)
-        for crop, score in zip(crops, preds)
+        "soil": soil,
+        "recommended_crops": results[:5]
+    }
+
+
+@app.post("/predict-disease")
+async def predict_crop_disease(
+    crop: str = Form(...),
+    file: UploadFile = File(...)
+):
+    result = predict_disease(crop.lower(), file.file)
+
+    return {
+        "success": True,
+        "selected_crop": crop.lower(),
+        **result
     }
