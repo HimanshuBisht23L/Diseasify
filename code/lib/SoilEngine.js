@@ -1,51 +1,18 @@
-import { analyzeSoilML } from "@/lib/SoilMLService";
-import { FetchCropDetail } from "./FetchCropDetail";
-
-function isCropAllowed(crop, data) {
-  const { pH, nitrogen, phosphorus, potassium, moisture } = data;
-  let match = 0;
-  let total = 0;
-
-  if (crop.pH) {
-    total++;
-    if (pH >= crop.pH.min && pH <= crop.pH.max) match++;
-  }
-
-  if (crop.moisture) {
-    total++;
-    if (moisture >= crop.moisture.min && moisture <= crop.moisture.max) match++;
-  }
-
-  if (crop.nitrogen) {
-    total++;
-    if (nitrogen >= crop.nutrients.nitrogen) match++;
-  }
-
-  if (crop.phosphorus) {
-    total++;
-    if (phosphorus >= crop.nutrients.phosphorus) match++;
-  }
-
-  if (crop.potassium) {
-    total++;
-    if (potassium >= crop.nutrients.potassium) match++;
-  }
-
-  // Allow if at least 60% conditions match
-  return match / total >= 0.6;
-}
+import { formatCropName } from "@/utils/FormatCropNames";
+import { analyzeSoilRuleBased } from "./SoilRuleBaseService";
 
 
-// RULE-BASED ENGINE
-async function analyzeSoilRuleBased(data, cropDB) {
+// RULE-BASED SOIL HEALTH LOGIC
+async function analyzeSoilOtherDetailsBased(data) {
   const { pH, nitrogen, phosphorus, potassium, moisture } = data;
 
   const advisories = [];
   const fertilizers = [];
+
   let soilStatus = "Healthy";
   let statusColor = "text-[var(--color-accent)]";
 
-  // Soil health
+  // pH condition
   if (pH < 5.5) {
     soilStatus = "Acidic";
     statusColor = "text-red-400";
@@ -60,59 +27,66 @@ async function analyzeSoilRuleBased(data, cropDB) {
   if (moisture < 40) advisories.push("Soil moisture is low. Consider irrigation.");
   if (moisture > 80) advisories.push("Excess moisture detected. Improve drainage.");
 
-  // Fertilizers
+  // Fertilizer advisory
   if (nitrogen < 50) fertilizers.push("Urea or Ammonium Sulphate (Nitrogen)");
   if (phosphorus < 30) fertilizers.push("DAP or SSP (Phosphorus)");
   if (potassium < 120) fertilizers.push("MOP (Potassium)");
-  if (fertilizers.length === 0) fertilizers.push("Balanced NPK maintenance dose");
 
-  const crops = cropDB.cropDB
-    .filter(crop => isCropAllowed(crop, data))
-    .map(crop => crop.name);
+  if (fertilizers.length === 0) {
+    fertilizers.push("Balanced NPK maintenance dose");
+  }
 
+  if (advisories.length === 0) {
+    advisories.push("No specific warnings. Good to go!");
+  }
 
   return {
     soilStatus,
     statusColor,
-    crops: crops.length ? crops : ["Millets", "Pulses"],
     fertilizers,
     advisories,
   };
 }
 
-//HYBRID (RULES + ML)
+
+//  MAIN SOIL ANALYSIS ENGINE
 export async function analyzeSoilEngine(data) {
-  let mlResult = null;
 
-  try {
-    mlResult = await analyzeSoilML(data);
-  } catch (err) {
-    console.log("⚠ ML unavailable, using rule-based results");
-  }
+  // backend Call
+  const cropResult = await analyzeSoilRuleBased(data);
+  const EachCropsData = cropResult.recommended_crops.map((c) => {
+    const cropName = formatCropName(c.crop);
+    return {
+      crop: cropName,
+      confidence: c.confidence,
+      reasons: c.reasons
+    }
+  });
 
-  const cropDB = await FetchCropDetail();
-  const ruleResult = await analyzeSoilRuleBased(data, cropDB);
-  let finalCrops = ruleResult.crops;
+  // Soil health analysis (JS rules)
+  const ruleResult = await analyzeSoilOtherDetailsBased(data);
 
-  // ML-based ranking (ONLY reorder, never add/remove)
-  if (mlResult && typeof mlResult === "object") {
-    finalCrops = ruleResult.crops
-      .map(crop => ({
-        name: crop,
-        score: mlResult[crop] ?? 0
-      }))
-      .sort((a, b) => b.score - a.score)
-      .map(c => c.name);
-  }
+  // CropsNames correct format
+  const crops = cropResult.recommended_crops.map(c =>
+    formatCropName(c.crop)
+  );
+
+  // overall confidence
+  const confidence = cropResult.recommended_crops.length
+    ? Math.round(cropResult.recommended_crops[0].confidence)
+    : 0;
 
   return {
-    ...ruleResult,
-    soilStatus: ruleResult.soilStatus, // rules decide soil type
-    crops: finalCrops,                 // ML only ranks crops
-    confidence: mlResult
-      ? Math.round(Math.max(...Object.values(mlResult)) * 100)
-      : null,
-    metrics: data,
-  };
+    soilStatus: ruleResult.soilStatus,
+    statusColor: ruleResult.statusColor,
 
+    confidence,
+    crops,
+    cropResult: EachCropsData,
+
+    fertilizers: ruleResult.fertilizers,
+    advisories: ruleResult.advisories,
+
+    metrics: data
+  };
 }

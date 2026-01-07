@@ -3,12 +3,10 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import { Info, CheckCircle, AlertTriangle, Droplet, Wind, Layers } from "react-feather";
-import { calculateConfidence } from "@/utils/CalculateSoilConfidence";
 
 export default function SoilAnalysisPage() {
     const [mode, setMode] = useState("simple"); // "simple" or "advanced"
     const [result, setResult] = useState(null);
-    const [confidence, setConfidence] = useState(null);
     const [loading, setLoading] = useState(false);
 
     // Simple mode state
@@ -54,8 +52,8 @@ export default function SoilAnalysisPage() {
         });
 
         const data = await res.json();
+        console.log(data)
         setResult(data);
-        setConfidence(calculateConfidence({ mode, metrics: data?.metrics }))
         setLoading(false);
     }
 
@@ -82,7 +80,6 @@ export default function SoilAnalysisPage() {
 
         const data = await res.json();
         setResult(data);
-        setConfidence(calculateConfidence({ mode, metrics: data?.metrics }))
         setLoading(false);
     }
 
@@ -235,7 +232,7 @@ export default function SoilAnalysisPage() {
                                                         </div>
                                                     </div>
                                                     <div className="mt-4 md:mt-0 bg-white/5 px-4 py-2 rounded-lg border border-white/5 backdrop-blur-sm">
-                                                        <span className="text-sm text-gray-300">Analysis Confidence: <span className="text-[var(--color-accent)] font-bold">{result?.confidence || (confidence || 0)}%</span></span>
+                                                        <span className="text-sm text-gray-300">Analysis Confidence: <span className="text-[var(--color-accent)] font-bold">{result?.confidence || 0}%</span></span>
                                                     </div>
                                                 </div>
 

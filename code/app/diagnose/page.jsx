@@ -1,42 +1,94 @@
 'use client'
 
 import Navbar from '@/components/Navbar'
+import { diseaseInfo } from '@/lib/DiseaseInfo';
+import { prettifyDiseaseName } from '@/utils/FormatCropNames';
 import React, { useState } from 'react'
 import { Upload, FileText, Trash2, Camera } from 'react-feather';
 
 export default function Page() {
-    const [result, setResult] = useState("");
+    const [diagnose, setDiagnose] = useState("");
     const [loading, setLoading] = useState(false);
+    const [cropName, setCropName] = useState("");
     const [src, setSrc] = useState(null);
+    const [file, setFile] = useState(null);
 
     const handleImageChange = (e) => {
         const file = e.target.files[0];
         if (file) {
+            setFile(file)
             setSrc(URL.createObjectURL(file));
         }
     };
 
     const handleAnalyze = async () => {
 
-        if (!src) {
-            console.log("Please upload an image first");
+        if (!src || !cropName) {
+            console.log("Crop Name or image is missing !!");
             return;
         }
         setLoading(true);
 
         try {
-            setTimeout(() => {
-                setResult("Diagnosis: Early Blight detected.\n\nTreatment: Apply fungicides containing chlorothalonil or copper. Ensure proper spacing for air circulation and avoid overhead watering.");
-                setLoading(false);
-            }, 2000);
+
+            const formdata = new FormData();
+            formdata.append('file', file)
+            formdata.append('crop', cropName);
+
+            const res = await fetch('/api/diagnose-disease', {
+                method: "POST",
+                body: formdata
+            })
+
+            const data = await res.json();
+            console.log(data)
+
+            if (!data.success) {
+                console.log("failed")
+                return
+            }
+
+            if (data.result.status === 'crop_mismatch') {
+                setDiagnose({
+                    type: "mismatch",
+                    selectedCrop: cropName,
+                    predictedCrop: data.result.predicted_crop,
+                    confidence: data.result.predicted_confidence
+                })
+                return;
+            }
+
+
+            const topPrediction = data.result.predictions[0];
+            const diseaseKey = topPrediction.disease;
+            const confidence = topPrediction.confidence;
+
+            const info = diseaseInfo[diseaseKey];
+
+            const isHealthy = diseaseKey.toLowerCase().includes("healthy");
+
+            setDiagnose({
+                type: "disease_found",
+                crop: cropName,
+                disease: isHealthy ? "Healthy" : prettifyDiseaseName(diseaseKey),
+                confidence,
+                isHealthy,
+                info
+            });
+
+
         } catch (error) {
             console.log(error);
+        } finally {
+            setLoading(false)
         }
+
     }
+
 
     const handleClear = () => {
         setSrc(null);
-        setResult("");
+        setDiagnose("");
         setLoading(false);
     }
 
@@ -78,6 +130,19 @@ export default function Page() {
                                 </label>
                             </div>
                             <div className='flex flex-col justify-center gap-3 items-center w-full max-w-md mx-auto'>
+                                <select required onChange={(e) => setCropName(e.target.value)} className='cursor-pointer border-white/10 p-3 flex items-center justify-center text-center rounded-[6px] bg-[var(--color-primary)] w-full text-blue-400 transition-all border'>
+                                    <option defaultChecked hidden>Select Crop</option>
+                                    <option value="apple">Apple</option>
+                                    <option value="blueberry">Blueberry</option>
+                                    <option value="cherry">Cherry</option>
+                                    <option value="corn">Corn</option>
+                                    <option value="grape">Grape</option>
+                                    <option value="orange">Orange</option>
+                                    <option value="peach">Peach</option>
+                                    <option value="potato">Potato</option>
+                                    <option value="strawberry">Strawberry</option>
+                                    <option value="tomato">Tomato</option>
+                                </select>
                                 <button
                                     onClick={handleAnalyze}
                                     disabled={loading}
@@ -104,18 +169,148 @@ export default function Page() {
                                     <FileText className="w-5 h-5 text-[var(--color-accent)]" />
                                     <h3 className="font-bold text-white text-lg md:text-xl">Diagnosis Result</h3>
                                 </div>
-                                <span className={`text-xs font-bold px-3 py-1.5 rounded-full border uppercase tracking-tighter ${result ? 'bg-green-500/20 text-green-400 border-green-500/30' : 'bg-white/5 text-gray-400 border-white/10'}`}>
-                                    {result ? 'Analysis Complete' : 'Awaiting Analysis'}
+                                <span className={`text-xs font-bold px-3 py-1.5 rounded-full border uppercase tracking-tighter ${diagnose ? 'bg-green-500/20 text-green-400 border-green-500/30' : 'bg-white/5 text-gray-400 border-white/10'}`}>
+                                    {diagnose ? 'Analysis Complete' : 'Awaiting Analysis'}
                                 </span>
                             </div>
-                            <div className="flex-1 min-h-[300px] md:min-h-[500px] rounded-2xl border-2 border-white/5 bg-[var(--color-secondary)]/50 shadow-inner overflow-hidden">
-                                <textarea
-                                    readOnly
-                                    value={result}
-                                    placeholder="The diagnosis and treatment recommendations will appear here after analysis..."
-                                    className="w-full h-full p-6 md:p-8 bg-transparent resize-none focus:outline-none text-gray-200 text-base md:text-lg leading-relaxed font-medium placeholder:text-gray-600"
-                                />
+
+                            <div className="flex-1 min-h-[300px] md:min-h-[500px] rounded-2xl border-2 border-white/5 bg-[var(--color-secondary)]/50 shadow-inner p-6 md:p-8 text-gray-200">
+                                {!diagnose && (
+                                    <p className="text-gray-500 text-center text-lg">
+                                        The diagnosis and treatment recommendations will appear here after analysis...
+                                    </p>
+                                )}
+
+                                {diagnose && diagnose.type === "disease_found" && (
+                                    <div className="space-y-6">
+
+                                        <div className={`flex items-center gap-3 font-semibold text-lg ${diagnose.isHealthy ? "text-green-400" : "text-yellow-400"}`}>
+                                            {diagnose.isHealthy ? "✅ PLANT HEALTHY" : "⚠️ DISEASE DETECTED"}
+                                        </div>
+
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base">
+                                            <p>
+                                                <span className="text-gray-400">Crop:</span>{" "}
+                                                <b>{diagnose.crop.toUpperCase()}</b>
+                                            </p>
+
+                                            <p>
+                                                <span className="text-gray-400">Confidence:</span>{" "}
+                                                <b>{diagnose.confidence.toFixed(2)}%</b>
+                                            </p>
+
+                                            {!diagnose.isHealthy && (
+                                                <p className="sm:col-span-2">
+                                                    <span className="text-gray-400">Disease:</span>{" "}
+                                                    <b>{diagnose.disease}</b>
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        {diagnose.isHealthy && (
+                                            <div className="rounded-xl border border-green-500/20 bg-green-500/5 p-5">
+                                                <p className="text-gray-300 leading-relaxed">
+                                                    No disease was detected in your <b>{diagnose.crop}</b> plant.
+                                                </p>
+
+                                                <div className="mt-4">
+                                                    <h4 className="flex items-center gap-2 text-green-300 font-semibold text-lg">
+                                                        🌱 Good Farming Practices
+                                                    </h4>
+                                                    <ul className="mt-2 list-disc list-inside space-y-1">
+                                                        <li>Continue regular monitoring</li>
+                                                        <li>Maintain balanced nutrition</li>
+                                                        <li>Ensure proper irrigation</li>
+                                                        <li>Follow recommended crop spacing</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {!diagnose.isHealthy && (
+                                            <div>
+                                                <h4 className="flex items-center gap-2 text-emerald-300 font-semibold text-lg">
+                                                    🧪 About the disease
+                                                </h4>
+                                                <p className="mt-2 text-gray-300 leading-relaxed">
+                                                    {diagnose.info?.description}
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        {!diagnose.isHealthy && (
+                                            <div>
+                                                <h4 className="flex items-center gap-2 text-green-300 font-semibold text-lg">
+                                                    🌿 Treatment (What to do now)
+                                                </h4>
+                                                <ul className="mt-2 list-disc list-inside space-y-1">
+                                                    {diagnose.info?.treatment?.map((t, i) => (
+                                                        <li key={i}>{t}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        {!diagnose.isHealthy && (
+                                            <div>
+                                                <h4 className="flex items-center gap-2 text-blue-300 font-semibold text-lg">
+                                                    🛡️ Prevention (Avoid next time)
+                                                </h4>
+                                                <ul className="mt-2 list-disc list-inside space-y-1">
+                                                    {diagnose.info?.prevention?.map((p, i) => (
+                                                        <li key={i}>{p}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                    </div>
+                                )}
+
+                                {diagnose && diagnose.type === "mismatch" && (
+                                    <div className="space-y-6">
+                                        <div className="flex items-center gap-3 font-semibold text-lg text-red-400">
+                                            ⚠️ CROP MISMATCH
+                                        </div>
+
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base">
+                                            <p>
+                                                <span className="text-gray-400">Selected Crop:</span>{" "}
+                                                <b>{diagnose.selectedCrop.toUpperCase()}</b>
+                                            </p>
+
+                                            <p>
+                                                <span className="text-gray-400">Detected Crop:</span>{" "}
+                                                <b className="text-[var(--color-accent)]">{diagnose.predictedCrop.toUpperCase()}</b>
+                                            </p>
+
+                                            <p className="sm:col-span-2">
+                                                <span className="text-gray-400">Confidence:</span>{" "}
+                                                <b>{diagnose.confidence.toFixed(2)}%</b>
+                                            </p>
+                                        </div>
+
+                                        <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-5">
+                                            <h4 className="flex items-center gap-2 text-red-400 font-semibold text-lg">
+                                                ❌ Analysis Warning
+                                            </h4>
+                                            <p className="mt-2 text-gray-300 leading-relaxed">
+                                                The uploaded image does not match the selected crop. Our system identifies this plant as <b>{diagnose.predictedCrop}</b>.
+                                            </p>
+                                            <div className="mt-4">
+                                                <h4 className="flex items-center gap-2 text-gray-300 font-semibold">
+                                                    💡 Recommendation
+                                                </h4>
+                                                <p className="text-sm text-gray-400 mt-1">
+                                                    Please select the correct crop from the dropdown menu and re-run the analysis to get accurate health data.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
+
+
                         </div>
                     </div>
                 </main>

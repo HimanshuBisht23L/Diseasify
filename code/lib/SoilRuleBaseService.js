@@ -1,4 +1,4 @@
-export async function analyzeSoilML(data) {
+export async function analyzeSoilRuleBased(data) {
     const res = await fetch("http://localhost:8000/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

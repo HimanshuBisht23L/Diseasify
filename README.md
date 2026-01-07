@@ -5,32 +5,38 @@
 ## 🚀 Features
 
 - **🌱 Soil Analysis**: Analyze soil parameters (pH, Nitrogen, Phosphorus, Potassium, Moisture) to get AI-powered crop recommendations.
-- **🔍 Disease Diagnosis**: (Planned/Implemented) Diagnose crop diseases using image recognition.
+- **🔍 Disease Diagnosis**: Diagnose crop diseases using advanced image recognition capabilities powered by TensorFlow.
 - **☁️ Weather Forecast**: Real-time weather updates to help farmers plan their agricultural activities.
 - **💰 Market Insights**: Track current market prices for various crops to maximize profitability.
 - **🔐 Secure Authentication**: Robust user signup and login system to save user data and history.
 
 ## 🛠️ Tech Stack
 
-### Frontend & Backend
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+### Frontend (Next.js App)
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
 - **Library**: [React 19](https://react.dev/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Database**: [MongoDB](https://www.mongodb.com/) (with [Mongoose](https://mongoosejs.com/))
-- **Authentication**: JWT & Bcrypt
+- **Database**: [MongoDB](https://www.mongodb.com/) (via [Mongoose](https://mongoosejs.com/))
+- **Caching/State**: [Redis](https://redis.io/)
+- **Image Storage**: [Cloudinary](https://cloudinary.com/)
+- **Animations**: [AOS](https://michalsnik.github.io/aos/)
+- **Authentication**: JWT & Bcrypt.js
 
-### Machine Learning
+### Machine Learning & Backend
 - **Framework**: [FastAPI](https://fastapi.tiangolo.com/)
-- **Model Serialization**: Joblib
-- **Language**: Python
+- **Deep Learning**: [TensorFlow](https://www.tensorflow.org/) (Keras)
+- **Image Processing**: Pillow (PIL), NumPy
+- **Language**: Python 3.x
 
 ## 📋 Prerequisites
 
 Ensure you have the following installed on your machine:
 - **Node.js**: v18.17.0 or later
 - **npm** or **yarn**
-- **Python**: 3.8 or later
+- **Python**: 3.9 or later
 - **MongoDB**: A local instance or a cloud MongoDB Atlas URI
+- **Redis**: A local instance or a cloud Redis connection
+- **Cloudinary**: A Cloudinary account for uploading user images
 
 ## 💿 Installation
 
@@ -40,69 +46,145 @@ Ensure you have the following installed on your machine:
    cd diseasify
    ```
 
-2. **Install Node Dependencies**
+2. **Install Frontend Dependencies**
+   Navigate to the `code` directory:
    ```bash
+   cd code
    npm install
    ```
 
-3. **Install Python Dependencies**
-   Navigate to the ML directory and install the required libraries.
+3. **Install ML/Backend Dependencies**
+   Navigate to the `ML` directory:
    ```bash
-   cd ml
-   pip install fastapi uvicorn joblib scikit-learn
-   cd ..
+   cd ../ML
+   pip install fastapi uvicorn tensorflow pillow numpy python-multipart
    ```
 
 4. **Environment Configuration**
-   Create a `.env` file in the root directory and add the following variables:
+   
+   Create a `.env.local` file in the `code/` directory with the following variables:
    ```env
    # Database
    MONGO_URI=mongodb://localhost:27017/diseasify
-
+   
    # Authentication
    JWT_SECRET=your_super_secret_jwt_key
-
-   # Add API key of any Weather forecast 
+   
+   # External APIs
    NEXT_PUBLIC_WEATHER_API_KEY=your_weather_api_key
+   
+   # Cloudinary (Images)
+   CLOUDINARY_CLOUD_NAME=your_cloud_name
+   CLOUDINARY_API_KEY=your_api_key
+   CLOUDINARY_API_SECRET=your_api_secret
+   
+   # Redis (Caching)
+   REDIS_HOST=your_redis_host
+   REDIS_PORT=your_redis_port
+   REDIS_PASSWORD=your_redis_password
+   REDIS_USERNAME=default
+   
+   # Scheduler
+   CRON_SECRET=Your Self Generated Key
    ```
 
-## 🏃‍♂️ Running the Application
+5. **Running the Application**
 
-To run the full application, you need to start both the Next.js frontend and the Python ML backend.
+   **Start the ML Backend**:
+   ```bash
+   # Inside ML/ directory
+   uvicorn api:app --reload --port 8000
+   ```
+   *The ML API will be available at `http://localhost:8000`.*
 
-### 1. Start the ML Backend
-Open a terminal and run the FastAPI server:
-```bash
-# From the root directory
-uvicorn ml.api:app --reload --port 8000
+   **Start the Next.js Frontend**:
+   ```bash
+   # Inside code/ directory
+   npm run dev
+   ```
+   *The web app will be available at `http://localhost:3000`.*
+
+## 🧠 Model Training
+
+You can retrain the disease detection models for specific crops. The training script is located in `ML/train_disease_model.py`.
+
+### 1. Prepare Dataset
+**Download the dataset** from Kaggle: [PlantVillage Dataset](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset)
+
+Organize the downloaded images into the `ML/dataset/` directory with the following structure:
+
+**A. For Disease Detection Models (`train_disease_model.py`)**:
+Arrange images by crop and then by disease/healthy status.
 ```
-*The ML API will be available at `http://localhost:8000`.*
-
-### 2. Start the Next.js Frontend
-Open a new terminal window and run:
-```bash
-npm run dev
+ML/dataset/
+├── tomato/
+│   ├── tomato_bacterial_spot/
+│   ├── tomato_early_blight/
+│   ├── tomato_healthy/
+│   └── ...
+├── potato/
+│   ├── potato_early_blight/
+│   ├── potato_late_blight/
+│   └── ...
+└── ...
 ```
-*The web app will be available at `http://localhost:3000`.*
+
+**B. For Crop Classifier (`train_crops_classifiers.py`)**:
+Create a `CropClassifiers` folder. Inside it, group **all** images for a specific crop (healthy + diseased) into a single folder named after the crop.
+```
+ML/dataset/CropClassifiers/
+├── tomato/   <-- Contains ALL tomato images (bacterial spot + early blight + healthy...)
+├── potato/   <-- Contains ALL potato images
+├── corn/
+└── ...
+```
+**Available Crops**: `apple`, `cherry`, `corn`, `grape`, `peach`, `potato`, `strawberry`, `tomato`.
+
+### 2. Configure Training Script
+Open `ML/train_disease_model.py` and modify the **CONFIGURATION** section to select the crop you want to train.
+
+```python
+# CONFIGURATION
+CROP_NAME = "tomato"  # <--- Change this to the crop name (e.g., "potato", "corn")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATASET_PATH = os.path.join(BASE_DIR, "./dataset/tomato") # <--- Update path if needed
+MODELS_DIR = os.path.join(BASE_DIR, "models")
+```
+
+### 3. Run Training
+Run the script to train the model for the selected crop. This will save the `.keras` model and `classes.json` in the `models/` directory.
+
+```bash
+cd ML
+python train_disease_model.py
+```
+
+**Repeat this process for each crop** you wish to train (tomato, potato, etc.) by updating the `CROP_NAME` and `DATASET_PATH` each time.
 
 ## 📂 Project Structure
 
 ```bash
 .
-├── app/                # Next.js App Router (Pages & API)
-│   ├── api/            # Internal API routes (Auth, etc.)
-│   ├── auth/           # Login/Signup pages
-│   ├── diagnose/       # Disease diagnosis page
-│   ├── market/         # Market data page
-│   ├── soil/           # Soil analysis page
-│   └── weather/        # Weather page
-├── components/         # Reusable React components
-├── lib/                # Utility libraries (DB connection, etc.)
-├── ml/                 # Machine Learning Service (FastAPI)
-│   ├── api.py          # ML API entry point
-│   └── crop_model.pkl  # Trained ML model
-├── models/             # Mongoose Data Models
-└── public/             # Static assets
+├── code/                   # Frontend Application (Next.js)
+│   ├── app/                # App Router (Pages & API)
+│   │   ├── api/            # Internal API routes
+│   │   ├── auth/           # Login/Signup
+│   │   ├── diagnose/       # Disease diagnosis
+│   │   ├── market/         # Market data
+│   │   ├── soil/           # Soil analysis
+│   │   └── weather/        # Weather forecast
+│   ├── components/         # Reusable React components
+│   ├── lib/                # Utilities (DB, Redis, etc.)
+│   ├── models/             # Mongoose Models
+│   └── public/             # Static assets
+├── ML/                     # Machine Learning Service (FastAPI)
+│   ├── api.py              # API Entry Point
+│   ├── diseasse_predict.py # Disease prediction logic
+│   ├── train_disease_model.py # Script to train crop disease models
+│   ├── dataset/            # Training datasets (tomato, potato, etc.)
+│   ├── models/             # Saved Keras/TensorFlow models
+│   └── soil_anylisis/      # Soil analysis logic
+└── README.md               # Project Documentation
 ```
 
 ## 🤝 Contributing
