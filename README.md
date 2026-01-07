@@ -65,7 +65,7 @@ Ensure you have the following installed on your machine:
    Create a `.env.local` file in the `code/` directory with the following variables:
    ```env
    # Database
-   MONGO_URI=mongodb://localhost:27017/diseasify
+   MONGO_URI=Your_MongoDB_URL
    
    # Authentication
    JWT_SECRET=your_super_secret_jwt_key
