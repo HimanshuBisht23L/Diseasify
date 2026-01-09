@@ -5,9 +5,9 @@ import json
 import os
 
 # CONFIGURATION
-CROP_NAME = "tomato"
+CROP_NAME = "corn"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_PATH = os.path.join(BASE_DIR, "./dataset/tomato")
+DATASET_PATH = os.path.join(BASE_DIR, "./dataset/corn")
 MODELS_DIR = os.path.join(BASE_DIR, "models")
 
 IMG_SIZE = (224, 224)
@@ -135,5 +135,5 @@ model.fit(
 )
 
 # SAVE MODEL
-model.save(os.path.join(MODELS_DIR, f"{CROP_NAME}_disease_model.keras"))
+model.save(os.path.join(MODELS_DIR, f"{CROP_NAME}_disease_model"), save_format="tf")
 print(f"{CROP_NAME.upper()} disease model saved successfully at {MODELS_DIR}")

@@ -24,7 +24,7 @@ def load_crop_classifier():
     print("🌱 Loading crop classifier")
 
     _crop_model = tf.keras.models.load_model(
-        os.path.join(MODEL_DIR, "crop_classifier_model.keras")
+        os.path.join(MODEL_DIR, "crop_classifier_model")
     )
 
     with open(os.path.join(MODEL_DIR, "crop_classifiers_classes.json")) as f:
@@ -55,7 +55,7 @@ def load_crop_model(crop_name):
     if crop_name in _loaded_models:
         return _loaded_models[crop_name], _loaded_classes[crop_name]
 
-    model_path = os.path.join(MODEL_DIR, f"{crop_name}_disease_model.keras")
+    model_path = os.path.join(MODEL_DIR, f"{crop_name}_disease_model")
     class_path = os.path.join(MODEL_DIR, f"{crop_name}_classes.json")
 
     model = tf.keras.models.load_model(model_path)

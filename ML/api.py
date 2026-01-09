@@ -4,6 +4,11 @@ from soil_anylisis.recommender import recommend_crops
 
 app = FastAPI()
 
+
+@app.get('/')
+def hello():
+    return "Hello World!!"
+
 @app.post("/predict")
 def predict(data: dict):
 

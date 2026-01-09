@@ -94,6 +94,6 @@ history = model.fit(
 )
 
 # SAVE MODEL
-model.save(os.path.join(MODEL_DIR, "crop_classifier_model.keras"))
+model.save(os.path.join(MODEL_DIR, "crop_classifier_model"))
 
 print("✅ Crop classifier trained & saved successfully")

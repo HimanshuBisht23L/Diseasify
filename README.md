@@ -10,6 +10,16 @@
 - **💰 Market Insights**: Track current market prices for various crops to maximize profitability.
 - **🔐 Secure Authentication**: Robust user signup and login system to save user data and history.
 
+## 📸 Screenshots
+
+| Landing Page | Market Page |
+|:---:|:---:|
+| ![Landing Page](code/public/screenshots/Landing.png) | ![Market Page](code/public/screenshots/MarketPage.png) |
+
+| Soil Analysis | Disease Diagnosis |
+|:---:|:---:|
+| ![Soil Analysis](code/public/screenshots/soilanylisisPage.png) | ![Disease Diagnosis](code/public/screenshots/diagnosePage.png) |
+
 ## 🛠️ Tech Stack
 
 ### Frontend (Next.js App)
@@ -152,7 +162,7 @@ MODELS_DIR = os.path.join(BASE_DIR, "models")
 ```
 
 ### 3. Run Training
-Run the script to train the model for the selected crop. This will save the `.keras` model and `classes.json` in the `models/` directory.
+Run the script to train the model for the selected crop. This will save the `/<cropname>/..` model and `classes.json` in the `models/` directory.
 
 ```bash
 cd ML
