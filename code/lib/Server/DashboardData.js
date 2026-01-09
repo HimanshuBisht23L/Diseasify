@@ -6,6 +6,7 @@ import { getDistanceKm } from "@/utils/MarketPageCalulations";
 import { MandiModel, MarketPriceModel, MSPModel } from "@/models/MarketMSPModel";
 import CropModel from "@/models/CropModel";
 import { getUserFromToken } from "./GetUserFromToken";
+import connectDB from "../ConnectDB";
 
 
 
@@ -86,6 +87,8 @@ export const GetDashboardFavCrop = async (userId, location) => {
         }
 
         // USER FAVOURITES - DB
+        await connectDB();
+
         const user = await userModel
             .findById(userId)
             .select("favourites_crops")

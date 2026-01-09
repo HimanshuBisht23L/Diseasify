@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { fetchLocation } from '@/services/MarketServices';
 import { GetDashboardFavCrop, GetDashboardTask, GetDashboardWeather } from '@/lib/Server/DashboardData';
 import WeatherIcon from '@/utils/WeatherIcons';
-import { CropScansSkeleton, FavouriteCropsSkeleton, TaskListSkeleton, WeatherMiniSkeleton, WeatherSkeleton } from '@/utils/LoadingSkeletons';
+import { CropScansSkeleton, FavouriteCropsSkeleton, TaskListSkeleton, WeatherSkeleton } from '@/utils/LoadingSkeletons';
 
 
 const MOCK_DIAGNOSES = [
