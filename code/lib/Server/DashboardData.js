@@ -22,7 +22,7 @@ export const GetDashboardWeather = async (location) => {
         }
 
         const apiKey = process.env.NEXT_PUBLIC_WEATHER_API_KEY;
-        const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lng}&appid=${apiKey}&units=metric`);
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${location.latitude}&lon=${location.longitude}&appid=${apiKey}&units=metric`);
         if (!response.ok) {
             throw new Error('Failed to load weather data !');
         }

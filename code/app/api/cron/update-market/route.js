@@ -1,3 +1,4 @@
+import { deleteByPattern } from "@/lib/Clear_old_redis_data";
 import connectDB from "@/lib/ConnectDB";
 import { MarketPriceModel, PriceHistoryModel } from "@/models/MarketMSPModel";
 import { NextResponse } from "next/server";
@@ -78,6 +79,9 @@ export async function GET(req) {
 
             updatedCount++;
         }
+
+        await deleteByPattern("market:*");
+        await deleteByPattern("dashboard:nearest-mandi:*");
 
         return NextResponse.json({
             success: true,
