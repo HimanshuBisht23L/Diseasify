@@ -21,15 +21,12 @@ export const GetDashboardWeather = async (location) => {
             };
         }
 
-        const res = await fetch(
-            `${process.env.LOCALHOST_URL}/Data/WeatherDataDummy.json`
-        );
-
-        if (!res.ok) {
-            throw new Error('Failed to load dummy weather JSON');
+        const apiKey = process.env.NEXT_PUBLIC_WEATHER_API_KEY;
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lng}&appid=${apiKey}&units=metric`);
+        if (!response.ok) {
+            throw new Error('Failed to load weather data !');
         }
-
-        const data = await res.json();
+        const data = await response.json();
 
         const now = Date.now();
         const list = data?.list || [];
@@ -233,7 +230,7 @@ export const GetDashboardTask = async () => {
         const result = tasks.map(task => {
             return {
                 task_id: task._id.toString(),
-                task_clientTaskId : task.clientTaskId,
+                task_clientTaskId: task.clientTaskId,
                 task_title: task.title,
                 task_date: task.taskDate,
                 task_status: task.status,

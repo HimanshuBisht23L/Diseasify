@@ -6,13 +6,13 @@ export const CropDiagnosis = async (file, crop) => {
         formData.append("file", file)
         formData.append("crop", crop)
 
-        const result = await fetch('http://127.0.0.1:8000/predict-disease', {
+        const result = await fetch('https://student4532-diseasify-ml.hf.space/predict-disease', {
             method: "POST",
             body: formData
         })
 
         if (!result.ok) {
-            const error = await res.text();
+            const error = await result.text();
             return {
                 success: false,
                 error

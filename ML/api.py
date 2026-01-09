@@ -27,15 +27,17 @@ def predict(data: dict):
 
     results = recommend_crops(soil)
 
-    if not results:
+    if not results["recommended_crops"]:
         return {
-            "message": "No suitable crop found",
-            "soil": soil
+            "soil": soil,
+            "recommended_crops": [],
+            "error": "Soil conditions are not suitable for any crop at the moment."
         }
 
     return {
         "soil": soil,
-        "recommended_crops": results[:5]
+        "recommended_crops": results["recommended_crops"][:5],
+        "error": None
     }
 
 

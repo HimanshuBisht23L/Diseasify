@@ -52,7 +52,6 @@ export default function SoilAnalysisPage() {
         });
 
         const data = await res.json();
-        console.log(data)
         setResult(data);
         setLoading(false);
     }
@@ -70,7 +69,7 @@ export default function SoilAnalysisPage() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                pH: Number(advancedData.pH),
+                pH: parseFloat(advancedData.pH),
                 nitrogen: Number(advancedData.nitrogen),
                 phosphorus: Number(advancedData.phosphorus),
                 potassium: Number(advancedData.potassium),
@@ -264,12 +263,17 @@ export default function SoilAnalysisPage() {
                                                     Recommended Crops
                                                 </h3>
                                                 <div className="flex flex-wrap gap-3">
-                                                    {result?.crops?.map((crop, idx) => (
-                                                        <div key={idx} className="group flex items-center gap-2 bg-[var(--color-secondary)] hover:bg-[var(--color-accent)] hover:text-[var(--color-secondary)] text-gray-200 border border-white/10 px-5 py-3 rounded-xl transition-all duration-300 cursor-default shadow-sm">
-                                                            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] group-hover:bg-[var(--color-secondary)]"></span>
-                                                            <span className="font-medium">{crop}</span>
-                                                        </div>
-                                                    ))}
+                                                    {
+                                                        result?.error ?
+                                                            <div className="text-red-400 text-md font-medium">{result?.error}</div>
+                                                            :
+                                                            result?.crops?.map((crop, idx) => (
+                                                                <div key={idx} className="group flex items-center gap-2 bg-[var(--color-secondary)] hover:bg-[var(--color-accent)] hover:text-[var(--color-secondary)] text-gray-200 border border-white/10 px-5 py-3 rounded-xl transition-all duration-300 cursor-default shadow-sm">
+                                                                    <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] group-hover:bg-[var(--color-secondary)]"></span>
+                                                                    <span className="font-medium">{crop}</span>
+                                                                </div>
+                                                            ))
+                                                    }
                                                 </div>
                                             </div>
 

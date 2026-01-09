@@ -63,7 +63,7 @@ export async function analyzeSoilEngine(data) {
     }
   });
 
-  // Soil health analysis (JS rules)
+  // Soil health analysis 
   const ruleResult = await analyzeSoilOtherDetailsBased(data);
 
   // CropsNames correct format
@@ -76,6 +76,7 @@ export async function analyzeSoilEngine(data) {
     ? Math.round(cropResult.recommended_crops[0].confidence)
     : 0;
 
+
   return {
     soilStatus: ruleResult.soilStatus,
     statusColor: ruleResult.statusColor,
@@ -87,6 +88,13 @@ export async function analyzeSoilEngine(data) {
     fertilizers: ruleResult.fertilizers,
     advisories: ruleResult.advisories,
 
-    metrics: data
+    metrics: {
+      pH: parseFloat(data.pH) || 0,
+      nitrogen: Number(data.nitrogen) || 0,
+      phosphorus: Number(data.phosphorus) || 0,
+      potassium: Number(data.potassium) || 0,
+      moisture: Number(data.moisture) || 0,
+    },
+    error: cropResult?.error
   };
 }

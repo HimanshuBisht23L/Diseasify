@@ -3,12 +3,17 @@
 import Contact from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { userContext } from "@/Provider/UserProvider";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { Activity, ArrowRight, CheckCircle, Cloud, Layers, ShoppingBag } from "react-feather";
 
 export default function Home() {
+
+  const { isAuthenticate } = useContext(userContext)
+  const router = useRouter();
 
   const scrollOrNot = useSearchParams();
 
@@ -22,6 +27,16 @@ export default function Home() {
   }, [])
 
 
+  const checkuser = (tab) => {
+    if (!isAuthenticate) {
+      router.push("/auth/login");
+    }
+    else {
+      router.push(`/${tab}`);
+    }
+  }
+
+
   return (
     <>
       <Navbar />
@@ -32,7 +47,7 @@ export default function Home() {
               <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">AI-Powered Plant Disease Detection for Healthier Crops</h1>
               <p className="text-lg md:text-xl mb-8 opacity-90">Identify crop diseases, analyze soil health, check weather, and find nearby government markets using Agro AI</p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/diagnose" className="flex items-center justify-center bg-[var(--color-accent)] hover:bg-yellow-600 text-[var(--color-primary)] font-semibold py-3 px-8 rounded-lg transition duration-300 text-center">Get Started</Link>
+                <a onClick={(e) => { checkuser("diagnose") }} className="cursor-pointer flex items-center justify-center bg-[var(--color-accent)] hover:bg-yellow-600 text-[var(--color-primary)] font-semibold py-3 px-8 rounded-lg transition duration-300 text-center">Get Started</a>
                 <Link href="/about" className="border-2 border-white hover:bg-white hover:text-[var(--color-primary)] font-semibold py-3 px-8 rounded-lg transition duration-300 text-center">Learn More</Link>
               </div>
             </div>
@@ -58,10 +73,10 @@ export default function Home() {
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-[var(--color-primary)]">Crop Disease Diagnosis</h3>
                   <p className="text-gray-600 mb-4">AI image analysis to detect crop diseases early and suggest treatments.</p>
-                  <Link href="/diagnose" className="absolute bottom-6 text-[var(--color-green)] font-medium flex items-center gap-2 hover:text-[var(--color-green-hover)]">
+                  <a onClick={(e) => { checkuser("diagnose") }} className="cursor-pointer absolute bottom-6 text-[var(--color-green)] font-medium flex items-center gap-2 hover:text-[var(--color-green-hover)]">
                     Get Started
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
@@ -74,10 +89,10 @@ export default function Home() {
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-[var(--color-primary)]">Market & MSP Prices</h3>
                   <p className="text-gray-600 mb-4">Find nearby mandis and view MSP prices set by the government.</p>
-                  <Link href="/market" className="absolute text-[var(--color-green)] bottom-6 font-medium flex items-center gap-2 hover:text-[var(--color-green-hover)]">
+                  <a onClick={(e) => { checkuser("market") }} className="cursor-pointer absolute text-[var(--color-green)] bottom-6 font-medium flex items-center gap-2 hover:text-[var(--color-green-hover)]">
                     Get Started
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
@@ -90,10 +105,10 @@ export default function Home() {
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-[var(--color-primary)]">Weather Forecast</h3>
                   <p className="text-gray-600 mb-4">Accurate weather predictions including rainfall, temperature, and humidity.</p>
-                  <Link href="/weather" className="absolute text-[var(--color-green)] bottom-6 font-medium flex items-center gap-2 hover:text-[var(--color-green-hover)]">
+                  <a onClick={(e) => { checkuser("weather") }} className="cursor-pointer absolute text-[var(--color-green)] bottom-6 font-medium flex items-center gap-2 hover:text-[var(--color-green-hover)]">
                     Get Started
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
@@ -106,10 +121,10 @@ export default function Home() {
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-[var(--color-primary)]">Soil Analysis</h3>
                   <p className="text-gray-600 mb-4">Analyze soil properties like pH and moisture to suggest suitable crops.</p>
-                  <Link href="/soil" className="absolute text-[var(--color-green)] bottom-6 font-medium flex items-center gap-2 hover:text-[var(--color-green-hover)]">
+                  <a onClick={(e) => { checkuser("soil") }} className="cursor-pointer absolute text-[var(--color-green)] bottom-6 font-medium flex items-center gap-2 hover:text-[var(--color-green-hover)]">
                     Get Started
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>

@@ -49,8 +49,11 @@ export default function DashboardPage() {
     }
 
     async function fetchFav() {
+        setFavLoading(true)
+        setTaskLoading(true)
         const cropData = await GetDashboardFavCrop(user?._id, location);
         setFavCropData(cropData?.favourite_crops);
+        setFavLoading(false)
         fetchTasks();
     }
 
@@ -63,6 +66,8 @@ export default function DashboardPage() {
 
     useEffect(() => {
         async function fetchWeather() {
+            setTaskLoading(true)
+            setFavLoading(true)
             setWeatherLoading(true);
             const location = await fetchLocation();
             setLocation(location);

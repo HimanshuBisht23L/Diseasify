@@ -3,10 +3,12 @@
 import { userContext } from '@/Provider/UserProvider';
 import React, { useContext, useState } from 'react'
 import { FileText, Mail, Send, User } from 'react-feather'
+import { useRouter } from 'next/navigation';
 
 function Contact() {
 
     const { user } = useContext(userContext);
+    const router = useRouter();
     const [sending1, setSending1] = useState(false);
     const [sending2, setSending2] = useState(false);
     const [formData, setFormData] = useState({
@@ -25,6 +27,12 @@ function Contact() {
 
     const sendContactMessage = async (e) => {
         e.preventDefault()
+
+        if (!user) {
+            router.push("/auth/login")
+            return;
+        }
+
 
         if (!formData.name || !formData.email || !formData.subject || !formData.message) {
             alert("Please fill all the fields")
