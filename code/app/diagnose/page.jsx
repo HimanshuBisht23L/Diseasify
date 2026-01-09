@@ -133,11 +133,9 @@ export default function Page() {
                                 <select required onChange={(e) => setCropName(e.target.value)} className='cursor-pointer border-white/10 p-3 flex items-center justify-center text-center rounded-[6px] bg-[var(--color-primary)] w-full text-blue-400 transition-all border'>
                                     <option defaultChecked hidden>Select Crop</option>
                                     <option value="apple">Apple</option>
-                                    <option value="blueberry">Blueberry</option>
                                     <option value="cherry">Cherry</option>
                                     <option value="corn">Corn</option>
                                     <option value="grape">Grape</option>
-                                    <option value="orange">Orange</option>
                                     <option value="peach">Peach</option>
                                     <option value="potato">Potato</option>
                                     <option value="strawberry">Strawberry</option>
