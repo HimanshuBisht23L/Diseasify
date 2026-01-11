@@ -324,7 +324,7 @@ export default function DiagnosePage() {
                         </div>
 
                         <div className="bg-[var(--color-primary)] rounded-3xl border border-white/10 p-4 md:p-6 flex flex-col shadow-xl">
-                            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 md:mb-6 gap-3">
+                            <div className="flex flex-col xs:flex-row items-center justify-between mb-4 md:mb-6 gap-3">
                                 <div className="flex items-center space-x-2">
                                     <FileText className="w-5 h-5 text-[var(--color-accent)]" />
                                     <h3 className="font-bold text-white text-lg md:text-xl">Diagnosis Result</h3>
