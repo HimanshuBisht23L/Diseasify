@@ -1,3 +1,5 @@
+import { DiagnoseModel } from "@/models/UserModel";
+
 export const CropDiagnosis = async (file, crop) => {
 
     try {
@@ -32,4 +34,27 @@ export const CropDiagnosis = async (file, crop) => {
         }
     }
 
+}
+
+
+export async function GetScanData(scanId) {
+    try {
+        const scandData = await DiagnoseModel.findById(scanId);
+
+        const res = {
+            diagnoseResult: scandData.diagnoseResult,
+            image: scandData.image,
+            disease: scandData.disease
+        };
+
+        return {
+            success: true,
+            result: res
+        }
+    } catch (error) {
+        return {
+            success: false,
+            error
+        }
+    }
 }

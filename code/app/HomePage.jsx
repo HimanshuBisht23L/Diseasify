@@ -65,7 +65,7 @@ export default function HomePage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                         {/* overflow-hidden */}
-                        <div data-aos="fade-right" data-aos-delay="400">
+                        <div data-aos="fade-right" data-aos-delay="400" suppressHydrationWarning>
                             <div className="bg-white rounded-xl shadow-md  hover:shadow-lg transition duration-300">
                                 <div className="card p-6 h-[310px] relative">
                                     <div className="bg-[var(--color-primary)]/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4">
@@ -81,7 +81,7 @@ export default function HomePage() {
                             </div>
                         </div>
 
-                        <div data-aos="fade-right" data-aos-delay="300">
+                        <div data-aos="fade-right" data-aos-delay="300" suppressHydrationWarning>
                             <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition duration-300">
                                 <div className="card p-6 h-[310px] relative">
                                     <div className="bg-[var(--color-primary)]/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4">
@@ -97,7 +97,7 @@ export default function HomePage() {
                             </div>
                         </div>
 
-                        <div data-aos="fade-right" data-aos-delay="200">
+                        <div data-aos="fade-right" data-aos-delay="200" suppressHydrationWarning>
                             <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition duration-300">
                                 <div className="card p-6 h-[310px] relative">
                                     <div className="bg-[var(--color-primary)]/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4">
@@ -113,7 +113,7 @@ export default function HomePage() {
                             </div>
                         </div>
 
-                        <div data-aos="fade-right" data-aos-delay="100">
+                        <div data-aos="fade-right" data-aos-delay="100" suppressHydrationWarning>
                             <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition duration-300">
                                 <div className="card p-6 h-[310px] relative">
                                     <div className="bg-[var(--color-primary)]/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4">

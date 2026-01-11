@@ -1,6 +1,6 @@
 'use server';
 
-import { taskModel, userModel } from "@/models/UserModel";
+import { DiagnoseModel, taskModel, userModel } from "@/models/UserModel";
 import redisClient from "../RedisClient";
 import { getDistanceKm } from "@/utils/MarketPageCalulations";
 import { MandiModel, MarketPriceModel, MSPModel } from "@/models/MarketMSPModel";
@@ -253,6 +253,55 @@ export const GetDashboardTask = async () => {
         return { success: false, message: "Failed to fetch tasks" };
     }
 }
+
+
+
+export async function GetDashboardCropScan() {
+    try {
+        const user = await getUserFromToken();
+
+        if (!user) {
+            return {
+                success: false,
+                message: "Unauthorized"
+            };
+        }
+
+        const userId = user._id;
+
+        const scans = await DiagnoseModel.find({ userId }).lean();
+
+        if (!scans) {
+            return { success: false, message: "Invalid user ID" };
+        }
+
+
+        const result = scans.map(scan => {
+            return {
+                scan_id: scan._id.toString(),
+                scan_date: scan.scanDate,
+                scan_crop: scan.cropName,
+                scan_result: scan.diagnoseResult,
+                scan_createdAt: scan.createdAt,
+                scan_image: scan.image,
+                scan_disease: scan.disease,
+                scan_confidence: scan.confidence
+            }
+        });
+
+
+        return {
+            success: true,
+            scans: result || [],
+            message: "Scan feched Successfully"
+        };
+
+    } catch (error) {
+        console.error("Dashboard Scan Error:", error);
+        return { success: false, message: "Failed to fetch scans" };
+    }
+}
+
 
 
 

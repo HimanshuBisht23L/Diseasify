@@ -3,23 +3,19 @@
 import React, { useContext, useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import { userContext } from '@/Provider/UserProvider';
-import { Sun, Wind, Droplet, TrendingUp, TrendingDown, Calendar, AlertCircle, ArrowRight, Activity, MapPin, CheckCircle } from 'react-feather';
+import { Sun, Wind, Droplet, TrendingUp, TrendingDown, AlertCircle, ArrowRight, Activity, MapPin, CheckCircle, Trash2 } from 'react-feather';
 import Link from 'next/link';
 import { fetchLocation } from '@/services/MarketServices';
-import { GetDashboardFavCrop, GetDashboardTask, GetDashboardWeather } from '@/lib/Server/DashboardData';
+import { GetDashboardCropScan, GetDashboardFavCrop, GetDashboardTask, GetDashboardWeather } from '@/lib/Server/DashboardData';
 import WeatherIcon from '@/utils/WeatherIcons';
 import { CropScansSkeleton, FavouriteCropsSkeleton, TaskListSkeleton, WeatherSkeleton } from '@/utils/LoadingSkeletons';
+import { useRouter } from 'next/navigation';
 
-
-const MOCK_DIAGNOSES = [
-    { id: 1, crop: "Tomato", disease: "Late Blight", date: "2 Hours ago", confidence: 92, image: "https://images.unsplash.com/photo-1591857177580-dc82b9e4e1aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60" },
-    { id: 2, crop: "Potato", disease: "Early Blight", date: "Yesterday", confidence: 88, image: "https://images.unsplash.com/photo-1518977676651-71f6480aeef9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60" },
-    { id: 3, crop: "Wheat", disease: "Healthy", date: "2 Days ago", confidence: 99, image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60" },
-];
 
 
 export default function DashboardPage() {
     const { user } = useContext(userContext);
+    const router = useRouter();
     const displayName = user?.name ? user.name.split(' ')[0] : "Farmer";
     const [weatherData, setWeatherData] = useState(null);
     const [favCropData, setFavCropData] = useState(null);
@@ -29,6 +25,7 @@ export default function DashboardPage() {
     const [weatherLoading, setWeatherLoading] = useState(false);
     const [favLoading, setFavLoading] = useState(false);
     const [cropScanLoading, setCropScanLoading] = useState(false);
+    const [cropScanData, setCropScanData] = useState(null);
 
 
     async function fetchTasks() {
@@ -51,6 +48,7 @@ export default function DashboardPage() {
     async function fetchFav() {
         setFavLoading(true)
         setTaskLoading(true)
+        setCropScanLoading(true);
         const cropData = await GetDashboardFavCrop(user?._id, location);
         setFavCropData(cropData?.favourite_crops);
         setFavLoading(false)
@@ -58,11 +56,20 @@ export default function DashboardPage() {
     }
 
 
+    async function fetchCropScan() {
+        const cropScanData = await GetDashboardCropScan();
+        setCropScanData(cropScanData?.scans);
+        setCropScanLoading(false);
+    }
+
+
     useEffect(() => {
         if (user && location) {
             fetchFav();
+            fetchCropScan();
         }
     }, [user, location])
+
 
     useEffect(() => {
         async function fetchWeather() {
@@ -91,18 +98,46 @@ export default function DashboardPage() {
 
             const data = await res.json();
 
-            console.log(data)
             if (data?.success) {
-                console.log(data?.message)
                 await fetchTasks();
             }
-            setTaskLoading(false);
 
         } catch (error) {
             console.error('Error updating task status:', error);
         }
     };
 
+
+    const DisplayScan = async (scanId) => {
+        router.push(`/diagnose?scanId=${scanId}`);
+    }
+
+    const DeleteScan = async (scanId, e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        setCropScanLoading(true);
+
+        try {
+            const res = await fetch(`/api/user/scans/${scanId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            const data = await res.json();
+
+            console.log(data)
+            if (data?.success) {
+                console.log(data?.message)
+                await fetchCropScan();
+            }
+
+        } catch (error) {
+            console.error('Error deleting scan:', error);
+        }
+    };
 
 
     return (
@@ -312,32 +347,43 @@ export default function DashboardPage() {
                                 cropScanLoading ? <CropScansSkeleton />
                                     :
                                     <div className="flex gap-4 md:gap-5 overflow-x-auto pb-4 pt-2 px-1 [scrollbar-width:none]">
-                                        {MOCK_DIAGNOSES.map((diag) => (
-                                            <div key={diag.id} className="min-w-[180px] md:min-w-[220px] bg-[var(--color-secondary)]/30 rounded-2xl p-3 border border-white/5 hover:border-[var(--color-accent)]/50 hover:bg-[var(--color-secondary)] transition-all group cursor-pointer relative top-0 hover:-top-1 duration-300">
-                                                <div className="h-28 md:h-36 w-full rounded-xl overflow-hidden mb-3 relative">
-                                                    <img src={diag.image} alt={diag.crop} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
-                                                    <div className={`absolute top-2 right-2 text-[10px] font-bold px-2 py-1 rounded-full backdrop-blur-md shadow-sm ${diag.disease === 'Healthy' ? 'bg-green-500/90 text-white' : 'bg-red-500/90 text-white'}`}>
-                                                        {diag.confidence}%
+                                        {
+                                            cropScanData ?
+                                                cropScanData?.map((scan) => (
+                                                    <div onClick={() => DisplayScan(scan.scan_id)} key={scan.scan_id} className="min-w-[180px] md:min-w-[220px] bg-[var(--color-secondary)]/30 rounded-2xl p-3 border border-white/5 hover:border-[var(--color-accent)]/50 hover:bg-[var(--color-secondary)] transition-all group cursor-pointer relative top-0 hover:-top-1 duration-300">
+                                                        <div className="h-28 md:h-36 w-full rounded-xl overflow-hidden mb-3 relative">
+                                                            <img src={scan.scan_image} alt={scan.scan_crop} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+                                                            <div className={`absolute top-2 right-2 text-[10px] font-bold px-2 py-1 rounded-full backdrop-blur-md shadow-sm ${scan.scan_disease === 'Healthy' ? 'bg-green-500/90 text-white' : 'bg-red-500/90 text-white'}`}>
+                                                                {scan.scan_confidence || 0}%
+                                                            </div>
+                                                            <div className="absolute bottom-2 left-2">
+                                                                <p className="text-white text-[10px] md:text-xs font-medium shadow-black drop-shadow-md">{new Date(scan.scan_createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
+                                                            </div>
+                                                        </div>
+                                                        <div className="px-1">
+                                                            <div className="flex items-center justify-between">
+                                                                <h3 className="font-bold text-white text-sm md:text-base mb-0.5">{scan.scan_crop}</h3>
+                                                                <Trash2 onClick={(e) => DeleteScan(scan.scan_id, e)} size={18} className="text-white cursor-pointer hover:text-red-500 transition-all duration-300 active:scale-95" />
+                                                            </div>
+                                                            <p className="text-xs md:text-sm text-[var(--color-accent)] font-medium">{scan.scan_disease || "Crop Mismatch"}</p>
+                                                        </div>
                                                     </div>
-                                                    <div className="absolute bottom-2 left-2">
-                                                        <p className="text-white text-[10px] md:text-xs font-medium shadow-black drop-shadow-md">{diag.date}</p>
+                                                ))
+                                                :
+                                                <div className="py-5 w-full flex flex-col items-center justify-center text-center">
+                                                    <div className="w-20 h-20 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl flex items-center justify-center mb-6 group transition-all duration-500 hover:border-[var(--color-accent)]/30">
+                                                        <svg className="w-10 h-10 text-[var(--color-accent)] opacity-40 group-hover:opacity-100 transition-opacity duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                                        </svg>
                                                     </div>
+                                                    <h3 className="text-white font-bold text-lg mb-2">No Scans Found</h3>
+                                                    <p className="text-white/40 text-sm max-w-[280px] leading-relaxed">
+                                                        Your scan history is currently empty. Start by analyzing your crops to see the results here.
+                                                    </p>
                                                 </div>
-                                                <div className="px-1">
-                                                    <h3 className="font-bold text-white text-sm md:text-base mb-0.5">{diag.crop}</h3>
-                                                    <p className="text-xs md:text-sm text-[var(--color-accent)] font-medium">{diag.disease}</p>
-                                                </div>
-                                            </div>
-                                        ))}
+                                        }
 
-                                        {/* View History Card */}
-                                        <div className="min-w-[130px] md:min-w-[150px] flex flex-col items-center justify-center bg-white/5 rounded-2xl border-2 border-dashed border-white/10 hover:border-[var(--color-accent)]/50 hover:bg-white/10 transition-all cursor-pointer group">
-                                            <div className="bg-[var(--color-secondary)] p-3 md:p-4 rounded-full mb-3 group-hover:scale-110 transition-transform duration-300 border border-white/5 group-hover:border-[var(--color-accent)]/30">
-                                                <Calendar className="w-5 h-5 md:w-6 md:h-6 text-gray-400 group-hover:text-[var(--color-accent)] transition-colors" />
-                                            </div>
-                                            <span className="text-[10px] md:text-xs font-semibold text-gray-400 group-hover:text-white transition-colors">View All History</span>
-                                        </div>
                                     </div>
                             }
                         </div>

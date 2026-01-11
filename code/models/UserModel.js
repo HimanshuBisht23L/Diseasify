@@ -127,12 +127,45 @@ TaskSchema.index(
     { unique: true }
 );
 
+const DiagnosisSchema = new mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'users',
+        required: true
+    },
+    cropName: {
+        type: String,
+        required: true
+    },
+    diagnoseResult: {
+        type: String,
+        required: true
+    },
+    image: {
+        type: String,
+        required: true
+    },
+    img_public_id: {
+        type: String,
+        required: true
+    },
+    disease: {
+        type: String,
+        default: "Mismatch Crop"
+    },
+    confidence: {
+        type: Number,
+        default: 0
+    }
+}, { timestamps: true });
+
 
 
 const taskModel = mongoose.models.tasks || mongoose.model("tasks", TaskSchema);
 const userModel = mongoose.models.users || mongoose.model("users", UserSchema);
 const contactModel = mongoose.models.contacts || mongoose.model("contacts", ContactSchema);
+const DiagnoseModel = mongoose.models.diagnoses || mongoose.model("diagnoses", DiagnosisSchema);
 
-export { userModel, contactModel, taskModel };
+export { userModel, contactModel, taskModel, DiagnoseModel };
 
 
