@@ -324,13 +324,13 @@ export default function DiagnosePage() {
                         </div>
 
                         <div className="bg-[var(--color-primary)] rounded-3xl border border-white/10 p-4 md:p-6 flex flex-col shadow-xl">
-                            <div className="flex flex-col xs:flex-row items-center justify-between mb-4 md:mb-6 gap-3">
-                                <div className="flex items-center space-x-2">
-                                    <FileText className="w-5 h-5 text-[var(--color-accent)]" />
-                                    <h3 className="font-bold text-white text-lg md:text-xl">Diagnosis Result</h3>
-                                </div>
-                                <div className='flex items-center space-x-2 gap-3'>
-                                    <div className="relative group flex items-center">
+                            <div className="flex flex-row flex-wrap items-center justify-between mb-4 md:mb-6 gap-3">
+                                <div className="flex items-center space-x-2 flex-grow justify-between">
+                                    <div className="flex items-center space-x-2">
+                                        <FileText className="w-5 h-5 text-[var(--color-accent)]" />
+                                        <h3 className="font-bold text-white text-lg md:text-xl whitespace-nowrap">Diagnosis Result</h3>
+                                    </div>
+                                    <div className="relative group flex items-center float-right">
                                         <Save
                                             size={22}
                                             className="text-[var(--color-accent)] hover:text-[var(--color-accent)]/80 cursor-pointer transition-colors"
@@ -343,7 +343,10 @@ export default function DiagnosePage() {
                                             {savedDiagnosisMsg}
                                         </span>}
                                     </div>
-                                    <span className={`text-xs font-bold px-3 py-1.5 rounded-full border uppercase tracking-tighter ${diagnose ? 'bg-green-500/20 text-green-400 border-green-500/30' : 'bg-white/5 text-gray-400 border-white/10'}`}>
+                                </div>
+
+                                <div className='flex items-center w-full justify-center xs:w-fit xs:justify-start space-x-2 gap-3'>
+                                    <span className={`text-xs font-bold px-3 py-1.5 rounded-full border whitespace-nowrap uppercase tracking-tighter ${diagnose ? 'bg-green-500/20 text-green-400 border-green-500/30' : 'bg-white/5 text-gray-400 border-white/10'}`}>
                                         {diagnose ? 'Analysis Complete' : 'Awaiting Analysis'}
                                     </span>
                                 </div>
