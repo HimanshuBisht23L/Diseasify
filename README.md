@@ -119,9 +119,11 @@ Ensure you have the following installed on your machine:
 You can retrain the disease detection models for specific crops. The training script is located in `ML/train_disease_model.py`.
 
 ### 1. Prepare Dataset
-**Download the dataset** from Kaggle: [PlantVillage Dataset](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset)
+**Dataset Used**: The models are trained on the **PlantVillage Dataset** from Kaggle: [PlantVillage Dataset](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset).
+- **Total Dataset Size**: The official dataset contains approximately **54,303 images** divided into 38 categories by species and disease.
+- **Local Implementation**: This project currently utilizes **47,010 images** locally for specific supported crops (apple, cherry, corn, grape, peach, potato, strawberry, and tomato).
 
-Organize the downloaded images into the `ML/dataset/` directory with the following structure:
+**Download the dataset** and organize the images into the `ML/dataset/` directory with the following structure:
 
 **A. For Disease Detection Models (`train_disease_model.py`)**:
 Arrange images by crop and then by disease/healthy status.
